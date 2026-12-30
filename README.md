@@ -7,6 +7,19 @@
 
 A Django-based Retrieval-Augmented Generation (RAG) chatbot that answers college admission and information queries from college web pages and PDF documents, with source citations so users can verify where an answer came from.
 
+## Demo
+
+No public deployment is available yet. See the screenshot above for the interface, or run it locally:
+
+```bash
+git clone https://github.com/Bineesh627/college_chatbot.git
+cd college_chatbot
+pip install -r requirements.txt
+python manage.py runserver
+```
+
+Configure your environment variables for the LLM and database settings used by the project before running, then open `http://127.0.0.1:8000/` in your browser.
+
 ## Features
 
 - **Question answering with source citations** over ingested college content
