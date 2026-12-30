@@ -1,5 +1,10 @@
 # RAG College Assistant
 
+
+## Screenshot
+
+![University College homepage with chat assistant](docs/screenshot.svg)
+
 A Django-based Retrieval-Augmented Generation (RAG) chatbot that answers college admission and information queries from college web pages and PDF documents, with source citations so users can verify where an answer came from.
 
 ## Features
