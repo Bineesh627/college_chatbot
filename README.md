@@ -1,40 +1,68 @@
-# college_chatbot
+# RAG College Assistant
 
-## Description
-The college_chatbot is a Django-based project designed to assist users with various queries related to college admissions and information. It integrates multiple applications to provide a comprehensive interface for users.
+A Django-based Retrieval-Augmented Generation (RAG) chatbot that answers college admission and information queries from college web pages and PDF documents, with source citations so users can verify where an answer came from.
+
+## Features
+
+- **Question answering with source citations** over ingested college content
+- **URL crawler** (`url_crawler`) that collects pages from college websites for indexing
+- **PDF ingestion** (`pdf_data`) for documents such as admission prospectuses
+- **Webpage processor** (`webpage_processor`) that cleans and prepares crawled content
+- **Prompt management** (`prompt_management`) for controlling assistant behaviour
+- **Admin panel and dashboard** (`admin_panel`, `dashboard`) for managing prompts, feedback and logs
+- **Feedback collection** (`feedback`) on assistant answers
+- **Model API** (`model_api`) exposing model interactions to the interface
+- **Logging** configuration to monitor application behaviour and errors
+
+## Tech Stack
+
+- **Backend:** Django
+- **RAG / LLM:** LangChain, Ollama
+- **Vector store:** ChromaDB
+- **Ingestion:** BeautifulSoup, PyPDF
+
+## How It Works
+
+1. **Crawl and ingest:** the URL crawler and PDF pipeline collect college web pages and documents.
+2. **Process and chunk:** the webpage processor cleans content and splits it into retrievable chunks.
+3. **Embed and store:** chunks are embedded and stored in ChromaDB for similarity search.
+4. **Retrieve and answer:** a user question retrieves the most relevant chunks, and the LLM answers using only that context.
+5. **Cite sources:** the answer includes citations to the source pages or documents it used.
+6. **Review and improve:** admins manage prompts and review feedback and logs in the dashboard.
+
+## Project Structure
+
+| App | Purpose |
+|---|---|
+| `chatbot` | Core chat application |
+| `college_interface` | User-facing templates and views |
+| `url_crawler` | Crawls and manages source URLs |
+| `webpage_processor` | Content processing for ingestion |
+| `pdf_data` | PDF document handling |
+| `prompt_management` | Prompt configuration |
+| `admin_panel`, `dashboard` | Administration, prompts, feedback and logs |
+| `feedback` | User feedback on answers |
+| `model_api` | API interface for model interactions |
+| `settings` | Project settings |
 
 ## Installation
-To set up the project, follow these steps:
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Bineesh627/college_chatbot.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd college_chatbot
-   ```
-3. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+```bash
+git clone https://github.com/Bineesh627/college_chatbot.git
+cd college_chatbot
+pip install -r requirements.txt
+```
+
+Configure your environment variables for the LLM and database settings used by the project before running. Do not commit real credentials.
 
 ## Usage
-To run the project, use the following command:
+
 ```bash
 python manage.py runserver
 ```
-This will start the development server, and you can access the application at `http://127.0.0.1:8000/`.
 
-## Features
-- **Webpage Processor**: Handles content processing for the application.
-- **College Interface**: Provides user-facing templates and views for college-related queries.
-- **Prompt Management**: Manages user prompts and interactions.
-- **URL Crawler**: Crawls and manages URLs for data collection.
-- **Model API**: Provides an API interface for model interactions.
-- **PDF Data**: Handles PDF-related functionalities.
-
-## Logging
-The project includes logging configurations to monitor application behavior and errors. Logs are stored in the `logs` directory.
+Then open `http://127.0.0.1:8000/` in your browser.
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
