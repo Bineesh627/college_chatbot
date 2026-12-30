@@ -63,6 +63,30 @@ python manage.py runserver
 
 Then open `http://127.0.0.1:8000/` in your browser.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    S[College web pages + PDFs] --> C[Crawler / PDF ingestion]
+    C --> E[Embeddings]
+    E --> V[(ChromaDB vector store)]
+    U[Student question] --> R[RAG retrieval]
+    V --> R
+    R --> L[LLM via Ollama / LangChain]
+    L --> A[Answer with source citations]
+    A --> D[Django chat UI]
+    AD[Admin panel<br/>prompts, feedback, logs] --> D
+```
+
+## Highlights
+
+- Answers admission and college questions from college web pages and PDF documents.
+- Every answer carries source citations so users can verify where it came from.
+- Crawling and PDF ingestion pipeline keeps the knowledge base updatable.
+- Admin panel for prompt management, user feedback and logs.
+
+<!-- TODO screenshots: chat answer with citations, admin panel, ingestion/crawler view. Add live demo or video link when deployed. -->
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
